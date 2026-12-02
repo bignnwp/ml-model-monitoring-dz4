@@ -109,7 +109,9 @@ def step01_load_dataset() -> tuple[pd.DataFrame, str, str]:
         raise ValueError("В credit-g отсутствует колонка age для симуляции data drift")
 
     raw_target = df[target_col]
-    if pd.api.types.is_numeric_dtype(raw_target) and set(raw_target.dropna().unique()).issubset({0, 1}):
+    if pd.api.types.is_numeric_dtype(raw_target) and set(raw_target.dropna().unique()).issubset(
+        {0, 1}
+    ):
         df[target_col] = raw_target.astype(int)
     else:
         target_mapping = {"good": 0, "bad": 1, "0": 0, "1": 1}
@@ -484,9 +486,7 @@ def main() -> None:
         "warnings": [name for name, passed in checks.items() if not passed],
     }
     manifest_path = REPORTS_DIR / "execution_manifest.json"
-    manifest_path.write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nСводный отчёт: {summary_path}")
     print(f"Манифест артефактов: {manifest_path}")
 
