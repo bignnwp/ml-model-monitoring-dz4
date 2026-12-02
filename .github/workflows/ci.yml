@@ -29,6 +29,13 @@ jobs:
         run: poetry run mypy src
       - name: Pytest
         run: poetry run pytest
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
 
   prometheus-config:
     runs-on: ubuntu-latest
